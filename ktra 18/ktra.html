@@ -1,0 +1,364 @@
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản Lý Sản Phẩm</title>
+    <link rel="stylesheet" href="htra.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1>🛍️ Quản Lý Sản Phẩm</h1>
+        <p class="subtitle">Hệ thống quản lý với LocalStorage</p>
+      </header>
+
+      <!-- Form Section -->
+      <section class="form-section">
+        <h2 id="formTitle">Thêm Sản Phẩm Mới</h2>
+        <form id="productForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productName"
+                >Tên Sản Phẩm <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="productName"
+                placeholder="Nhập tên sản phẩm..."
+                autocomplete="off"
+                required=""
+              />
+            </div>
+            <div class="form-group">
+              <label for="productCategory"
+                >Danh Mục <span class="required">*</span></label
+              >
+              <select id="productCategory" required="">
+                <option value="">-- Chọn danh mục --</option>
+                <option value="Điện tử">Điện tử</option>
+                <option value="Thời trang">Thời trang</option>
+                <option value="Thực phẩm">Thực phẩm</option>
+                <option value="Đồ gia dụng">Đồ gia dụng</option>
+                <option value="Sách">Sách</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="productPrice"
+                >Giá (VNĐ) <span class="required">*</span></label
+              >
+              <input
+                type="number"
+                id="productPrice"
+                placeholder="0"
+                min="0"
+                step="1000"
+                required=""
+              />
+            </div>
+            <div class="form-group">
+              <label for="productQuantity"
+                >Số Lượng <span class="required">*</span></label
+              >
+              <input
+                type="number"
+                id="productQuantity"
+                placeholder="0"
+                min="0"
+                required=""
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="productDescription">Mô Tả</label>
+            <textarea
+              id="productDescription"
+              placeholder="Nhập mô tả sản phẩm..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit" id="submitBtn">
+              ➕ Thêm Sản Phẩm
+            </button>
+            <button
+              type="button"
+              class="btn-cancel"
+              id="cancelBtn"
+              style="display: none"
+            >
+              ❌ Hủy
+            </button>
+            <button type="button" class="btn-clear" id="clearAllBtn">
+              🗑️ Xóa Tất Cả
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Search & Filter Section -->
+      <section class="search-section">
+        <div class="search-group">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Tìm kiếm theo tên sản phẩm..."
+            autocomplete="off"
+          />
+          <select id="filterCategory">
+            <option value="">Tất cả danh mục</option>
+            <option value="Điện tử">Điện tử</option>
+            <option value="Thời trang">Thời trang</option>
+            <option value="Thực phẩm">Thực phẩm</option>
+            <option value="Đồ gia dụng">Đồ gia dụng</option>
+            <option value="Sách">Sách</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Product List Section -->
+      <section class="list-section">
+        <h2>Danh Sách Sản Phẩm</h2>
+        <div class="table-container">
+          <table id="productTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tên Sản Phẩm</th>
+                <th>Danh Mục</th>
+                <th>Giá</th>
+                <th>Số Lượng</th>
+                <th>Mô Tả</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody">
+              <tr>
+                <td>1</td>
+                <td><strong>Cá chuối</strong></td>
+                <td>Điện tử</td>
+                <td class="price">23.000&nbsp;₫</td>
+                <td class="quantity">12</td>
+                <td class="description">Sekiro</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn-edit" onclick="editProduct(1)">
+                      ✏️ Sửa
+                    </button>
+                    <button class="btn-delete" onclick="deleteProduct(1)">
+                      🗑️ Xóa
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-state-icon">📦</div>
+            <div class="empty-state-text">
+              Chưa có sản phẩm nào. Hãy thêm sản phẩm mới!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="stats">
+          <span class="stat-item">
+            Tổng sản phẩm: <strong id="totalProducts">1</strong>
+          </span>
+          <span class="stat-item">
+            Tổng giá trị: <strong id="totalValue">276.000&nbsp;₫</strong>
+          </span>
+          <span class="stat-item">
+            Tổng số lượng: <strong id="totalQuantity">12</strong>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+        // ===== LOAD DATA =====
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let editIndex = -1;
+
+// ===== DOM =====
+const form = document.getElementById("productForm");
+const nameEl = document.getElementById("productName");
+const categoryEl = document.getElementById("productCategory");
+const priceEl = document.getElementById("productPrice");
+const quantityEl = document.getElementById("productQuantity");
+const descEl = document.getElementById("productDescription");
+
+const tableBody = document.getElementById("productTableBody");
+const totalProducts = document.getElementById("totalProducts");
+const totalValue = document.getElementById("totalValue");
+const totalQuantity = document.getElementById("totalQuantity");
+
+const submitBtn = document.getElementById("submitBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const clearAllBtn = document.getElementById("clearAllBtn");
+
+// ===== FORMAT TIỀN =====
+function formatMoney(num) {
+  return num.toLocaleString("vi-VN") + " ₫";
+}
+
+// ===== RENDER =====
+function render(data = products) {
+  tableBody.innerHTML = "";
+
+  if (data.length === 0) {
+    document.getElementById("emptyState").style.display = "block";
+    return;
+  } else {
+    document.getElementById("emptyState").style.display = "none";
+  }
+
+  data.forEach((p, index) => {
+    tableBody.innerHTML += `
+      <tr>
+        <td>${index + 1}</td>
+        <td><strong>${p.name}</strong></td>
+        <td>${p.category}</td>
+        <td class="price">${formatMoney(p.price)}</td>
+        <td class="quantity" style="color:${p.quantity < 10 ? "red" : "black"}">
+          ${p.quantity}
+        </td>
+        <td>${p.description || ""}</td>
+        <td>
+          <button onclick="editProduct(${index})">Sửa</button>
+          <button onclick="deleteProduct(${index})">Xóa</button>
+        </td>
+      </tr>
+    `;
+  });
+
+  // ===== STATS =====
+  totalProducts.innerText = products.length;
+
+  let totalVal = products.reduce((sum, p) => sum + p.price * p.quantity, 0);
+  let totalQty = products.reduce((sum, p) => sum + p.quantity, 0);
+
+  totalValue.innerText = formatMoney(totalVal);
+  totalQuantity.innerText = totalQty;
+}
+
+// ===== ADD / UPDATE =====
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  let name = nameEl.value.trim();
+  let category = categoryEl.value;
+  let price = +priceEl.value;
+  let quantity = +quantityEl.value;
+  let description = descEl.value.trim();
+
+  if (!name || !category || price < 0 || quantity < 0) {
+    alert("Nhập sai dữ liệu!");
+    return;
+  }
+
+  let product = {
+    id: Date.now(),
+    name,
+    category,
+    price,
+    quantity,
+    description
+  };
+
+  if (editIndex === -1) {
+    products.push(product);
+  } else {
+    products[editIndex] = product;
+  }
+
+  localStorage.setItem("products", JSON.stringify(products));
+
+  render();
+  form.reset();
+  editIndex = -1;
+
+  submitBtn.innerText = "➕ Thêm Sản Phẩm";
+  cancelBtn.style.display = "none";
+});
+
+// ===== DELETE =====
+function deleteProduct(index) {
+  if (!confirm("Xóa sản phẩm?")) return;
+
+  products.splice(index, 1);
+  localStorage.setItem("products", JSON.stringify(products));
+  render();
+}
+
+// ===== EDIT =====
+function editProduct(index) {
+  let p = products[index];
+
+  nameEl.value = p.name;
+  categoryEl.value = p.category;
+  priceEl.value = p.price;
+  quantityEl.value = p.quantity;
+  descEl.value = p.description;
+
+  editIndex = index;
+
+  submitBtn.innerText = "Cập Nhật";
+  cancelBtn.style.display = "inline";
+}
+
+// ===== CANCEL =====
+cancelBtn.onclick = function () {
+  form.reset();
+  editIndex = -1;
+  submitBtn.innerText = "➕ Thêm Sản Phẩm";
+  cancelBtn.style.display = "none";
+};
+
+// ===== DELETE ALL =====
+clearAllBtn.onclick = function () {
+  if (!confirm("Xóa toàn bộ dữ liệu?")) return;
+
+  products = [];
+  localStorage.removeItem("products");
+  render();
+};
+
+// ===== SEARCH =====
+document.getElementById("searchInput").addEventListener("input", function () {
+  let keyword = this.value.toLowerCase();
+
+  let result = products.filter(p =>
+    p.name.toLowerCase().includes(keyword) ||
+    p.description.toLowerCase().includes(keyword)
+  );
+
+  render(result);
+});
+
+// ===== FILTER =====
+document.getElementById("filterCategory").addEventListener("change", function () {
+  let value = this.value;
+
+  let result = value
+    ? products.filter(p => p.category === value)
+    : products;
+
+  render(result);
+});
+
+// ===== INIT =====
+render();
+    </script>
+  </body>
+</html>
